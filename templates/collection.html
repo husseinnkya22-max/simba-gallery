@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25251f">
+<title>Collections — Simba Gallery</title>
+<link rel="stylesheet" href="/static/simba/gallery.css">
+<script src="/static/simba/gallery.js" defer></script>
+<style>
+.collection-card { transition: transform .18s, box-shadow .18s, border-color .18s; }
+.collection-card:hover { color: var(--ink); border-color: var(--accent); box-shadow: 0 10px 26px #33240e16; transform: translateY(-3px); }
+.collection-card:hover .card-btn { background: var(--accent-dark); }
+.collection-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+</style>
+<link rel="icon" type="image/jpeg" href="/static/simba/images/logo.jpg">
+</head>
+<body class="store">
+<a class="skip" href="#main">Skip to content</a><div class="announcement">Authentic African craftsmanship <span>·</span> Worldwide shipping <span>·</span> Secure checkout</div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a><div class="mobile-actions"><a class="mobile-cart" href="/cart">Cart</a><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button></div><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="{% if session.get('account_id') %}{{url_for('shop_dashboard')}}{% else %}/collection{% endif %}" aria-current="page">{% if session.get('account_id') %}Shop{% else %}Collections{% endif %}</a><a href="/about">About</a><a href="/contact">Contact</a><div class="nav-actions"><a class="nav-action" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">◫</span> Cart</a>{% if session.get('account_id') %}<a class="button compact" href="{{url_for('userdash')}}">My account</a>{% else %}<a class="button compact" href="{{url_for('sign')}}">Sign in</a>{% endif %}</div></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head">
+    <div class="shell">
+        <a class="back-link" href="/">← Home</a>
+        <h1>Explore our collections</h1>
+        <p>Discover a selection of authentic African artworks. {% if not session.get('account_id') %}Sign in with Google to explore the shop and purchase your favorite pieces.{% else %}Visit the shop to explore the full catalogue.{% endif %}</p>
+    </div>
+</section>
+<section class="shell section">
+<div class="notices" aria-live="polite">
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notice" role="alert"><span class="notice-icon" aria-hidden="true">!</span><span class="notice-text">{{ message }}</span><button type="button" class="notice-close" aria-label="Dismiss message">×</button></div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+</div>
+{%if select%}
+<div class="shop-tools"><div><label for="shop-search">Search available pieces</label><input type="search" id="shop-search" placeholder="Search name, origin or category"></div><div><label for="shop-category">Collection</label><select id="shop-category"><option value="">All categories</option><option value="carving">Carvings</option><option value="painting">Paintings</option><option value="jewellery">Jewelry</option><option value="tanzanite">Tanzanite</option><option value="antiques">Antiques</option></select></div><p id="shop-count" role="status"></p></div>
+<div class="shop-grid" id="shop-grid">
+    {%for data in select%}
+    <a class="product-card collection-card" href="{% if session.get('account_id') %}{{url_for('shop_dashboard')}}{% else %}{{url_for('sign')}}{% endif %}">
+        <div class="media product-media">
+            <span class="media-fallback">Artwork image</span>
+            <img src="{{data.cover_image}}" alt="{{data.name}}" class="card-image" loading="lazy">
+        </div>
+        <div class="card-body">
+            <h2 class="card-title">{{data.name}}</h2>
+            <div class="card-meta">Category: <span data-category>{{data.category}}</span></div>
+            <div class="card-meta">Country: {{data.country}}</div>
+            <div class="card-price">${{data.price}}</div>
+            <span class="button card-btn">{% if session.get('account_id') %}Explore in shop{% else %}Explore in store{% endif %} ↗</span>
+        </div>
+    </a>
+    {%endfor%}
+</div>
+<p id="no-matches" class="empty-state" hidden>No artworks match this selection. Try a different category or name.</p>
+{% else %}
+<div class="empty-state"><h2>No artwork available yet.</h2><p>Check back soon for new pieces.</p><a class="button ghost" href="/">Return home</a></div>
+{%endif%}
+</section>
+</main>
+<footer class="footer"><div class="shell footer-grid"><div><a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a><p>Authenticity. Culture. Craftsmanship. Timeless beauty. Discover authentic African art, hand-carved sculptures, original paintings, fine jewelry, certified Tanzanite and rare antiques.</p></div><div><h3>Explore</h3><a href="{% if session.get('account_id') %}{{url_for('shop_dashboard')}}{% else %}/collection{% endif %}">{% if session.get('account_id') %}Shop{% else %}Collections{% endif %}</a><a href="/about">Our story</a><a href="/contact">Contact</a><a href="/cart">Shopping cart</a></div><div><h3>Visit the gallery</h3><p>Kilimamoja Road Street, Kilimatembo/Karatu<br>P.O. Box 190, Karatu, Tanzania</p><a href="tel:+255753833855">+255 753 833 855</a><a href="mailto:simbagallery001@gmail.com">simbagallery001@gmail.com</a></div></div><div class="shell copyright">© <span data-year>2026</span> Simba Gallery. All rights reserved.</div></footer>
+</body></html>

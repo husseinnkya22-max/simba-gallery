@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25251f">
+<title>Sign up or sign in — Simba Gallery</title>
+<link rel="stylesheet" href="/static/simba/gallery.css">
+<script src="/static/simba/gallery.js" defer></script>
+<style>
+.auth-page { min-height: calc(100vh - 78px); display: flex; align-items: center; }
+.auth-page .login-grid { width: min(100% - 40px, 1080px); padding-block: 28px; }
+.auth-page .login-panel { gap: 16px; }
+.auth-page .login-panel h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+.auth-page .google-button { min-height: 54px; margin-top: 4px; }
+.auth-page .auth-benefits { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 9px; color: var(--muted); }
+.auth-benefits li::before { content: "✓"; color: var(--olive); margin-right: 9px; font-weight: 700; }
+.auth-page .login-art .media img { object-fit: cover; }
+.auth-header { min-height: 78px; border-bottom: 1px solid var(--line); }
+.auth-header .nav-wrap { min-height: 78px; }
+.auth-footer { text-align: center; padding: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+@media(max-width:590px) {
+  .auth-page .login-grid { width: calc(100% - 30px); }
+  .auth-page .login-art { min-height: 210px; }
+  .auth-page .login-panel { padding: 23px; }
+  .auth-header .nav-wrap { gap: 10px; }
+  .auth-header .text-link { font-size: .8rem; }
+}
+</style>
+<link rel="icon" type="image/jpeg" href="/static/simba/images/logo.jpg">
+</head>
+<body class="store">
+<a class="skip" href="#main">Skip to content</a>
+<header class="auth-header">
+    <div class="shell nav-wrap">
+        <a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a>
+        <a href="{% if session.get('account_id') %}{{url_for('shop_dashboard')}}{% else %}/collection{% endif %}" class="text-link">← {% if session.get('account_id') %}Back to shop{% else %}Back to collections{% endif %}</a>
+    </div>
+</header>
+<main id="main" tabindex="-1" class="auth-page">
+    <section class="shell login-grid">
+        <div class="login-art">
+            <div class="media"><span class="media-fallback" aria-hidden="true">African art at Simba Gallery</span><img src="/static/simba/images/Lion on canvas about simba.jpg" alt="African art at Simba Gallery"></div>
+            <div><p class="eyebrow">SIMBA GALLERY</p><h2>Bring a piece of Africa home.</h2><p>Authentic African art, craftsmanship and heritage, shared with collectors worldwide.</p></div>
+        </div>
+        <div class="login-panel">
+            <div class="notices" aria-live="polite">
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notice" role="alert"><span class="notice-icon" aria-hidden="true">!</span><span class="notice-text">{{ message }}</span><button type="button" class="notice-close" aria-label="Dismiss message">×</button></div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+</div>
+            {% if session.get('account_id') %}
+            <h1>You're signed in</h1>
+            <p>Continue exploring the Simba Gallery shop.</p>
+            <a class="button full" href="{{url_for('shop_dashboard')}}">Continue to shop ↗</a>
+            {% else %}
+            <p class="eyebrow">YOUR COLLECTOR ACCOUNT</p>
+            <h1>Sign up or sign in with Google</h1>
+            <p>New to Simba Gallery? Create your collector account with Google. Already registered? Use the same Google account to sign in.</p>
+            <ul class="auth-benefits">
+                <li>Explore the full shop and purchase artwork</li>
+                <li>Access your personal shopping cart</li>
+                <li>No separate Simba Gallery password required</li>
+            </ul>
+
+<a href="{{url_for('login')}}"
+   onclick="loginWithTime(event)"
+   class="google-button">
+
+    <img src="{{ url_for('static', filename='simba/images/google-g.png') }}"
+         alt=""
+         width="22"
+         height="22">
+
+    Continue with Google
+</a>
+            <p class="small muted">You will authenticate through Google and return to Simba Gallery.</p>
+            {% endif %}
+            <a href="{% if session.get('account_id') %}{{url_for('shop_dashboard')}}{% else %}/collection{% endif %}" class="text-link">← {% if session.get('account_id') %}Continue shopping{% else %}Continue browsing collections{% endif %}</a>
+        </div>
+    </section>
+</main>
+<footer class="auth-footer">© <span data-year>2026</span> Simba Gallery · African Art &amp; Heritage</footer>
+<script>
+function loginWithTime(event) {
+    // Preserve modifier-click behavior, and keep Google's existing Flask endpoint.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const now = new Date();
+    const url = new URL(event.currentTarget.href, window.location.origin);
+    url.searchParams.set("local_time", now.toLocaleString());
+    url.searchParams.set("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone);
+    window.location.href = url.href;
+}
+</script>
+</body>
+</html>

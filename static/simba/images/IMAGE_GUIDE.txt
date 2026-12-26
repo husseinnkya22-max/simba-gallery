@@ -1,0 +1,20 @@
+SIMBA GALLERY — MANUAL PHOTO UPLOADS
+
+Copy your designer's real photos into this folder. Keep these exact filenames
+(including spacing and capitalization), or change the corresponding HTML src.
+
+logo.jpg
+Hand Carved Big Five African Animal Wooden Totem Sculpture.jpg
+Tanzanite collection.jpg
+Jewelery collection.jpg
+Lion on canvas about simba.jpg
+Paintings collection.jpg
+Antiques collection.jpg
+
+The first five were referenced in the original designer template.
+Paintings and Antiques collection filenames are new static placeholders.
+Use JPG files optimized for the web. Choose portrait or square images for
+collection photos, and a high-quality landscape image for the story.
+No actual artwork or logo photographs were included in the original uploads.
+Until you supply these files, the site displays designed text-based fallbacks.
+The database-backed products keep their original image URLs.

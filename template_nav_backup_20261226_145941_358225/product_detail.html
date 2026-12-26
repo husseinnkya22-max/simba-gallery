@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/jpeg"
+      href="{{ url_for('static', filename='simba/images/logo.jpg') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25251f">
+<title>Artwork details — Simba Gallery</title>
+<link rel="stylesheet" href="/static/simba/gallery.css">
+<script src="/static/simba/gallery.js" defer></script>
+</head>
+<body class="store">
+<a class="skip" href="#main">Skip to content</a><div class="announcement">Authentic African craftsmanship <span>·</span> Worldwide shipping <span>·</span> Secure checkout</div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a><div class="mobile-actions"><a class="mobile-cart" href="/cart">Cart</a><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button></div><nav id="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/shop_dash" aria-current="page">Collections</a><a href="/about">About</a><a href="/contact">Contact</a><div class="nav-actions"><a class="nav-action" href="/cart" aria-label="Shopping cart"><span aria-hidden="true">◫</span> Cart</a>{% if session.get('account_id') %}<a class="button compact" href="{{url_for('userdash')}}">My account</a>{% else %}<a class="button compact" href="/login" data-google-login>Sign in</a>{% endif %}</div></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="shell"><a class="back-link" href="{{url_for('userdash')}}">← My account</a><h1>Artwork details</h1><p>Discover the details of this piece.</p></div></section><section class="shell section"><div class="notices" aria-live="polite">{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="notice" role="alert"><span class="notice-icon" aria-hidden="true">!</span><span class="notice-text">{{ message }}</span><button type="button" class="notice-close" aria-label="Dismiss message">×</button></div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}</div>
+{%if select%}
+<form action="/detail" method="POST" class="detail-grid">
+<input type="hidden" name="product_id" value="{{select.id}}">
+<div class="detail-info"><p class="eyebrow">SIMBA GALLERY COLLECTION</p><h2 class="art-title">{{select.name}}</h2><input type="hidden" name="product_name" value="{{select.name}}"><div class="image-gallery"><div class="media gallery-thumb"><span class="media-fallback">Artwork photo 1</span><img src="{{select.image1}}" alt="Artwork view 1"></div><div class="media gallery-thumb"><span class="media-fallback">Artwork photo 2</span><img src="{{select.image2}}" alt="Artwork view 2"></div><div class="media gallery-cover"><span class="media-fallback">Artwork cover</span><img src="{{select.cover_image}}" alt="Artwork cover"></div></div></div>
+<div class="panel detail-panel"><h2>About this piece</h2><p class="art-description">{{select.details}}</p><dl class="specs"><div><dt>Category</dt><dd>{{select.category}}</dd></div></dl><input type="hidden" name="product_category" value="{{select.category}}"><dl class="specs"><div><dt>Country of origin</dt><dd>{{select.country}}</dd></div></dl><p class="price">${{select.price}}</p>
+<fieldset class="purchase"><legend>Choose quantity</legend><div class="fields"><label>Quantity<input type="number" min="1" value="1" name="quantity" oninput="calculate(this)" required></label><label>Unit price (USD)<input type="text" readonly name="price" value="{{select.price}}"></label><label class="wide">Total price (USD)<input type="text" name="total_price" value="" readonly></label></div><button type="submit" class="full">Add to cart ↗</button></fieldset><a href="/shop_dash" class="text-link">← Continue shopping</a></div></form>
+{%endif%}</section>
+</main>
+<footer class="footer"><div class="shell footer-grid"><div><a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a><p>Authenticity. Culture. Craftsmanship. Timeless beauty. Discover authentic African art, hand-carved sculptures, original paintings, fine jewelry, certified Tanzanite and rare antiques.</p></div><div><h3>Explore</h3><a href="/shop_dash">Collections</a><a href="/about">Our story</a><a href="/contact">Contact</a><a href="/cart">Shopping cart</a></div><div><h3>Visit the gallery</h3><p>Kilimamoja Road Street, Kilimatembo/Karatu<br>P.O. Box 190, Karatu, Tanzania</p><a href="tel:+255753833855">+255 753 833 855</a><a href="mailto:simbagallery001@gmail.com">simbagallery001@gmail.com</a></div></div><div class="shell copyright">© <span data-year>2026</span> Simba Gallery. All rights reserved.</div></footer>
+</body></html>

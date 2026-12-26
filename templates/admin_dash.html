@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/jpeg"
+      href="{{ url_for('static', filename='simba/images/logo.jpg') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#25251f">
+<title>Admin dashboard — Simba Gallery</title>
+<link rel="stylesheet" href="/static/simba/gallery.css">
+<script src="/static/simba/gallery.js" defer></script>
+</head>
+<body class="admin">
+<a class="skip" href="#main">Skip to content</a><div class="announcement">Authentic African craftsmanship <span>·</span> Worldwide shipping <span>·</span> Secure checkout</div><header class="site-header"><div class="shell nav-wrap"><a class="brand" href="/" aria-label="Simba Gallery home"><span class="brand-mark" aria-hidden="true">SG<img class="brand-logo" src="/static/simba/images/logo.jpg" alt=""></span><span>SIMBA GALLERY<small>AFRICAN ART &amp; HERITAGE</small></span></a><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav" aria-label="Main navigation"><a href="/create_art">Create art</a><a href="/admin_action">Manage art</a><a href="/admin_shop">Catalogue</a><a href="/track_order">Orders</a><div class="nav-actions"><a class="button ghost compact" href="/admin-logout">Sign out</a></div></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="page-head"><div class="shell"><h1>Administration</h1><p>Manage your gallery catalogue and orders.</p></div></section><section class="shell section"><div class="notices" aria-live="polite">{% with messages = get_flashed_messages() %}{% if messages %}{% for message in messages %}<div class="notice" role="alert"><span class="notice-icon" aria-hidden="true">!</span><span class="notice-text">{{ message }}</span><button type="button" class="notice-close" aria-label="Dismiss message">×</button></div>{% endfor %}{% endif %}{% endwith %}</div><div class="dashboard-grid admin-dash"><a class="dash-card" href="/create_art"><span class="dash-icon">+</span><h2>Create artwork</h2><p>Upload photographs and add a new piece.</p><span class="text-link">Create artwork →</span></a><a class="dash-card" href="/admin_action"><span class="dash-icon">✎</span><h2>Manage artwork</h2><p>Find, update or remove existing pieces.</p><span class="text-link">Manage catalogue →</span></a><a class="dash-card" href="/admin_shop"><span class="dash-icon">◫</span><h2>Art dashboard</h2><p>Browse artwork and search by name or category.</p><span class="text-link">Browse inventory →</span></a><a class="dash-card" href="/track_order"><span class="dash-icon">↗</span><h2>Track orders</h2><p>Filter orders and update shipment status.</p><span class="text-link">View orders →</span></a></div></section>
+</main>
+<footer class="admin-footer"><div class="shell">Simba Gallery · Administration</div></footer>
+</body></html>

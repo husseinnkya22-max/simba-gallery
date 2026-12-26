@@ -4,3 +4,4 @@ python-dotenv
 cloudinary
 Authlib
 requests
+gunicorn
